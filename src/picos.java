@@ -50,7 +50,7 @@ public class picos {
       System.out.println("El punto elegido es un pico");
     } else if (comprobarValle(matriz,iX,iY)){
       System.out.println("El punto elegido esta en un valle");
-    } else{
+    } else if(comprobarMeseta(matriz, iX, iY)){
       System.out.println("El punto elegido es meseta");
     }
   }
@@ -59,9 +59,11 @@ public class picos {
     //Lo hace bien pero falla si es te da la posicion en algun borde de la matriz
     boolean esPico = true;
     for(int inI = (iY - 1); inI <  (iY + 1);inI++){
-      for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
-        if(matriz[inI][iJ] > matriz[iY][iX]){
-          esPico = false;
+      for(int iJ = (iX - 1); iJ < (iX + 1);iJ++) {
+        if (inI >= 0 && inI < matriz.length && iJ >= 0 && iJ < matriz.length) {
+            if (matriz[inI][iJ] > matriz[iY][iX]) {
+              esPico = false;
+            }
         }
       }
     }
@@ -73,8 +75,10 @@ public class picos {
     boolean esValle = true;
     for(int inI = (iY - 1); inI <  (iY + 1);inI++){
       for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
-        if(matriz[inI][iJ] < matriz[iY][iX]){
-          esValle = false;
+        if(inI >= 0 && inI < matriz.length && iJ>=0 && iJ < matriz.length) {
+            if (matriz[inI][iJ] < matriz[iY][iX]) {
+              esValle = false;
+            }
         }
       }
     }
@@ -92,11 +96,10 @@ public class picos {
       for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
         iContador++;
         dSumaAdyacentes += matriz[inI][iJ];
-
         if((inI != iY) && (iJ != iX))
-          if(matriz[inI][iJ] == matriz[iX][iY]){
-            iContadorIguales++;
-          }
+            if(matriz[inI][iJ] == matriz[iX][iY]){
+              iContadorIguales++;
+            }
       }
     }
     double media = dSumaAdyacentes / iContador;
