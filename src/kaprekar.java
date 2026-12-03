@@ -5,13 +5,25 @@ public class kaprekar {
     Scanner sc = new Scanner(System.in);
     int iNumero;
 
-    
+    do {
+            do {
+                System.out.println("Introduce el numero que quieras comprobar entre 1 y 65536, para terminar introduce 0: ");
+                iNumero = sc.nextInt();
+            } while (iNumero < 0 || iNumero > 65536);
 
-  }
+            if (iNumero != 0) {
+                if (comprobarNumero(iNumero)) {
+                    System.out.println("El numero es Kaprekar");
+                } else {
+                    System.out.println("El numero no es Kaprekar");
+                }
+            }
+        } while (iNumero != 0);
+    }
 
-  public static boolean comprobarNumero(String numero){
+  public static boolean comprobarNumero(int numero){
    boolean esKaprekar = false;
-    String mitad1 = "";
+    String mitad1 = "0";
     String mitad2 = "";
     if(numero != 0) {
       int iNumeroCuadrado = numero * numero;
