@@ -10,6 +10,7 @@ public class Pokemon {
     int numeroTipos;
     String tipo1;
     String tipo2;
+    String tipo3;
 
     do{
       System.out.printf("1. Mostrar debilidades%n2. Mostrar todos los tipos eficaces de un ataque %n3.Mostrar" +
@@ -51,12 +52,33 @@ public class Pokemon {
           mostrarTodosLosTiposEficaces(tipo1, tiposPokemon, efectividadesPokemon);
           break;
         case 4:
-          break;
-      }
+          System.out.println("Introduce el tipo atacante:");
+                    tipo1 = sc.next();
 
-    }while(opcion != 5);
-  }
+                    do {
+                        System.out.println("El oponente tiene 1 o 2 tipos?");
+                        numeroTipos = sc.nextInt();
+                    } while (numeroTipos < 1 || numeroTipos > 2);
 
+                    if (numeroTipos == 1) {
+                        System.out.println("Introduce el tipo oponente:");
+                        tipo2 = sc.next();
+
+                        mostrarInformacionTipo(tipo1, tipo2, tiposPokemon, efectividadesPokemon);
+
+                    } else {
+                        System.out.println("Introduce el primer tipo oponente:");
+                        tipo2 = sc.next();
+
+                        System.out.println("Introduce el segundo tipo oponente:");
+                        tipo3 = sc.next();
+
+                        mostrarInformacionTipo(tipo1, tipo2, tipo3, tiposPokemon, efectividadesPokemon);
+                        break;
+                    }
+               }
+       } while (opcion != 5);
+   }
   public static void mostrarTipos(String[] tiposPokemon){
     for(int inI = 0; inI < tiposPokemon.length; inI++){
       System.out.print(tiposPokemon[inI]);
@@ -144,4 +166,64 @@ public class Pokemon {
       }
     }
   }
+    public static void mostrarInformacionTipo (String tipo1, String tipo2,
+                String[]tiposPokemon,double[][] efectividadesPokemon){
+            int posicion1 = 0;
+            int posicion2 = 0;
+            double multiplicador;
+
+            for (int inI = 0; inI < tiposPokemon.length; inI++) {
+                if (tipo1 == tiposPokemon[inI]) {
+                    posicion1 = inI;
+                }
+                if (tipo2 == tiposPokemon[inI]) {
+                    posicion2 = inI;
+                }
+            }
+
+            multiplicador = efectividadesPokemon[posicion1][posicion2];
+
+            if (multiplicador == 0) {
+                System.out.println("NO AFECTA");
+            } else if (multiplicador < 1) {
+                System.out.println("NO MUY EFICAZ");
+            } else if (multiplicador == 1) {
+                System.out.println("NEUTRO");
+            } else {
+                System.out.println("MUY EFICAZ");
+            }
+        }
+        public static void mostrarInformacionTipo (String tipo1, String tipo2, String tipo3,
+                String[]tiposPokemon,
+        double[][] efectividadesPokemon){
+            int posicion1 = 0;
+            int posicion2 = 0;
+            int posicion3 = 0;
+            double multiplicador;
+
+            for (int inI = 0; inI < tiposPokemon.length; inI++) {
+                if (tipo1 == tiposPokemon[inI]) {
+                    posicion1 = inI;
+                }
+                if (tipo2 == tiposPokemon[inI]) {
+                    posicion2 = inI;
+                }
+                if (tipo3 == tiposPokemon[inI]) {
+                    posicion3 = inI;
+                }
+            }
+
+            multiplicador = efectividadesPokemon[posicion1][posicion2] *
+                    efectividadesPokemon[posicion1][posicion3];
+
+            if (multiplicador == 0) {
+                System.out.println("NO AFECTA");
+            } else if (multiplicador < 1) {
+                System.out.println("NO MUY EFICAZ");
+            } else if (multiplicador == 1) {
+                System.out.println("NEUTRO");
+            } else {
+                System.out.println("MUY EFICAZ");
+        }
+    }   
 }
