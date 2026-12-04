@@ -12,7 +12,7 @@ public class picos {
 
     for(int inI = 0; inI < matriz.length; inI++){
       for(int iJ = 0; iJ < matriz[inI].length; iJ++){
-        System.out.print(matriz[inI][iJ]);
+        System.out.print(matriz[inI][iJ] + " ");
       }
       System.out.println();
     }
@@ -23,7 +23,7 @@ public class picos {
       iPosX = sc.nextInt();
       System.out.print("Introduce la posicion Y que quieras comprobar: ");
       iPosY = sc.nextInt();
-    }while((iPosX < 0) || (iPosY < 0) || (iPosX > matriz.length) || (iPosY > matriz.length));
+    }while((iPosX < 0) || (iPosY < 0) || (iPosX >= matriz.length) || (iPosY >= matriz.length));
 
     comprobarPosicion(matriz, iPosX, iPosY);
   }
@@ -52,60 +52,72 @@ public class picos {
       System.out.println("El punto elegido esta en un valle");
     } else if(comprobarMeseta(matriz, iX, iY)){
       System.out.println("El punto elegido es meseta");
-    }
+    }else {
+            System.out.println("No es pico, valle ni meseta");
   }
 
   public static boolean comprobarPico(int [][] matriz, int iX, int iY){
   
     boolean esPico = true;
-    for(int inI = (iY - 1); inI <  (iY + 1);inI++){
-      for(int iJ = (iX - 1); iJ < (iX + 1);iJ++) {
+    for(int inI = (iY - 1); inI <=  (iY + 1);inI++){
+      for(int iJ = (iX - 1); iJ <= (iX + 1);iJ++) {
         if (inI >= 0 && inI < matriz.length && iJ >= 0 && iJ < matriz.length) {
-            if (matriz[inI][iJ] > matriz[iY][iX]) {
+
+        if (inI != iY || iJ != iX) {
+          if (matriz[inI][iJ] >= matriz[iY][iX]) {
               esPico = false;
             }
         }
-      }
     }
-    return esPico;
   }
+}
+    return esPico;
+}
 
   public static boolean comprobarValle(int [][] matriz, int iX, int iY){
     
     boolean esValle = true;
-    for(int inI = (iY - 1); inI <  (iY + 1);inI++){
-      for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
+    for(int inI = (iY - 1); inI <=  (iY + 1);inI++){
+      for(int iJ = (iX - 1); iJ <= (iX + 1);iJ++){
         if(inI >= 0 && inI < matriz.length && iJ>=0 && iJ < matriz.length) {
-            if (matriz[inI][iJ] < matriz[iY][iX]) {
+
+          if (inI != iY || iJ != iX) {
+            if (matriz[inI][iJ] <= matriz[iY][iX]) {
               esValle = false;
             }
+          }
         }
       }
     }
     return esValle;
   }
 
-  public static boolean comprobarMeseta(int [][] matriz, int iX, int iY){
-    
-    boolean esMeseta = false;
-    int iContador = 0;
-    int iContadorIguales = 0;
-    double dSumaAdyacentes = 0;
+ public static boolean comprobarMeseta(int[][] matriz, int iX, int iY) {
 
-    for(int inI = (iY - 1); inI <  (iY + 1);inI++){
-      for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
-        iContador++;
-        dSumaAdyacentes += matriz[inI][iJ];
-        if((inI != iY) && (iJ != iX))
-            if(matriz[inI][iJ] == matriz[iX][iY]){
-              iContadorIguales++;
+        int iContador = 0;
+        int iContadorIguales = 0;
+
+        for (int inI = iY - 1; inI <= iY + 1; inI++) {
+            for (int iJ = iX - 1; iJ <= iX + 1; iJ++) {
+
+                if (inI >= 0 && inI < matriz.length &&
+                        iJ >= 0 && iJ < matriz[inI].length) {
+
+                    if (inI != iY || iJ != iX) {
+                        iContador++;
+
+                        if (matriz[inI][iJ] == matriz[iY][iX]) {
+                            iContadorIguales++;
+                        }
+                    }
+                }
             }
-      }
+        }
+
+        if (iContadorIguales >= 3) {
+            return true;
+        }
+
+        return false;
     }
-    double media = dSumaAdyacentes / iContador;
-    if((iContadorIguales >= 3) || (dSumaAdyacentes == matriz[iY][iX])){
-      esMeseta = true;
-    }
-    return esMeseta;
-  }
 }
