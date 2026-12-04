@@ -16,7 +16,7 @@ public class picos {
       }
       System.out.println();
     }
-    /*te lo dejo asi, esto es solo para ver que la matriz se crea bien*/
+    
 
     do{
       System.out.print("Introduce la posicion X que quieras comprobar: ");
@@ -56,7 +56,7 @@ public class picos {
   }
 
   public static boolean comprobarPico(int [][] matriz, int iX, int iY){
-    //Lo hace bien pero falla si es te da la posicion en algun borde de la matriz
+  
     boolean esPico = true;
     for(int inI = (iY - 1); inI <  (iY + 1);inI++){
       for(int iJ = (iX - 1); iJ < (iX + 1);iJ++) {
@@ -71,7 +71,7 @@ public class picos {
   }
 
   public static boolean comprobarValle(int [][] matriz, int iX, int iY){
-    //Lo hace bien pero falla si es te da la posicion en algun borde de la matriz
+    
     boolean esValle = true;
     for(int inI = (iY - 1); inI <  (iY + 1);inI++){
       for(int iJ = (iX - 1); iJ < (iX + 1);iJ++){
@@ -86,7 +86,7 @@ public class picos {
   }
 
   public static boolean comprobarMeseta(int [][] matriz, int iX, int iY){
-    //Lo hace bien pero falla si es te da la posicion en algun borde de la matriz
+    
     boolean esMeseta = false;
     int iContador = 0;
     int iContadorIguales = 0;
